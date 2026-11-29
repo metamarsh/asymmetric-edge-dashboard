@@ -4,27 +4,27 @@
     "asset": "Short-Term Treasuries",
     "emoji": "\ud83d\udcb5",
     "purpose": "Cash reserve when risk assets weaken",
-    "weight": "97.24%"
-  },
-  {
-    "ticker": "BTAL",
-    "asset": "Defensive Equity",
-    "emoji": "\ud83d\udee1\ufe0f",
-    "purpose": "Hedge against stock market sell-offs",
-    "weight": "1.10%"
+    "weight": "97.20%"
   },
   {
     "ticker": "IWM",
     "asset": "Russell 2000",
     "emoji": "\ud83d\udd37",
     "purpose": "Upside from U.S. economic expansion",
-    "weight": "1.01%"
+    "weight": "1.00%"
   },
   {
     "ticker": "DXJ",
     "asset": "Japan",
     "emoji": "\u26e9\ufe0f",
     "purpose": "Developed-market growth, no yen risk",
-    "weight": "0.65%"
+    "weight": "1.00%"
+  },
+  {
+    "ticker": "BTAL",
+    "asset": "Defensive Equity",
+    "emoji": "\ud83d\udee1\ufe0f",
+    "purpose": "Hedge against stock market sell-offs",
+    "weight": "0.80%"
   }
 ]
