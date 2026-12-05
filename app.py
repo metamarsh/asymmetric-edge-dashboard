@@ -4201,8 +4201,8 @@ def render_update_section(portfolio_df):
             f"<code>History_for_Account_Z27314115.csv</code> in the pipeline folder. "
             f"If no trades happened, skip this step.</li>"
             f"<li><b>Read the closed month's finalized return.</b> "
-            f"In Fidelity's Performance tab, hover that month's bar in the returns chart "
-            f"to see its total return percentage.</li>"
+            f"In Fidelity, open the Performance tab, click Returns details, then "
+            f"Historical returns, and read that month's time-weighted return.</li>"
             f"<li><b>Decide the as-of date.</b> Use the last calendar day of the closed "
             f"month (e.g. <code>2026-05-31</code> for May 2026). Weekends and holidays are "
             f"fine, the pipeline falls back to the most recent trading day automatically.</li>"
@@ -4421,6 +4421,17 @@ def _qci_from_page_data(payload):
     sectors = _find_json_key(payload, "etfCommodityIndexSectors")
     if not sectors:
         return None
+    # Keep one set of weights: the latest date, one entry per sector. On
+    # December 4, 2026 the feed summed to 200%, as if it held two sets at once.
+    _dates = [str(s.get("calendarDate") or "")[:10] for s in sectors]
+    _latest = max(_dates)
+    _seen, _kept = set(), []
+    for s, d in zip(sectors, _dates):
+        _name = str(s.get("sectorName") or "").strip()
+        if d == _latest and _name not in _seen:
+            _seen.add(_name)
+            _kept.append(s)
+    sectors = _kept
     rows, as_of = [], None
     for sector in sectors:
         as_of = as_of or str(sector.get("calendarDate") or "")[:10]

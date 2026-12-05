@@ -528,6 +528,17 @@ def fetch_hger():
     sectors = _find_key(payload, "etfCommodityIndexSectors")
     if not sectors:
         raise RuntimeError("Harbor page data has no etfCommodityIndexSectors")
+    # Keep one set of weights: the latest date, one entry per sector. On
+    # December 4, 2026 the feed summed to 200%, as if it held two sets at once.
+    _dates = [str(s.get("calendarDate") or "")[:10] for s in sectors]
+    _latest = max(_dates)
+    _seen, _kept = set(), []
+    for s, d in zip(sectors, _dates):
+        _name = str(s.get("sectorName") or "").strip()
+        if d == _latest and _name not in _seen:
+            _seen.add(_name)
+            _kept.append(s)
+    sectors = _kept
     themes, names, as_of = {}, {}, None
     for sector in sectors:
         as_of = as_of or str(sector.get("calendarDate") or "")[:10]
