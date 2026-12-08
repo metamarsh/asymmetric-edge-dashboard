@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07 14:51",
+ "generated_at": "2026-12-07 17:17",
  "generated_by": "make_holdings_snapshot.py",
  "note": "Theme weights are percent of each fund and add to 100; each fund's cash, money market and derivatives sleeve is spread proportionally across its holdings. top lists the largest holdings as [display name, ticker, theme, percent of fund] on the same basis.",
  "funds": {
@@ -786,132 +786,132 @@
    ]
   },
   "HGER": {
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-07",
    "method": "live",
    "source": "Harbor HGER page data, Quantix Commodity Index sector weights (https://www.harborcapital.com/page-data/etf/hger/page-data.json)",
    "holdings_count": 24,
    "cash_and_other_pct": 0.0,
    "themes": {
-    "oil": 39.2168,
-    "agri": 24.8161,
-    "gold": 18.59,
-    "livestock": 11.5056,
-    "ind_metals": 5.8715
+    "oil": 38.7702,
+    "agri": 24.9011,
+    "gold": 18.7648,
+    "livestock": 11.7654,
+    "ind_metals": 5.7986
    },
    "top": [
     [
      "Gold",
      "GCG7",
      "gold",
-     18.59
+     18.7648
     ],
     [
      "Oil (brent crude oil)",
      "LCOH7",
      "oil",
-     17.6077
+     17.3841
     ],
     [
      "Oil (no 2 heating oil, ny)",
      "HOH7",
      "oil",
-     11.36
+     11.1486
     ],
     [
      "Oil (gasoil)",
      "LGOH7",
      "oil",
-     10.249
+     10.2375
     ],
     [
      "Cattle (live cattle)",
      "LCG7",
      "livestock",
-     5.8653
+     5.9523
     ],
     [
      "Lean hogs",
      "LHG7",
      "livestock",
-     5.6403
+     5.8131
     ],
     [
      "Cocoa",
      "CCH7",
      "agri",
-     4.0534
+     4.1309
     ],
     [
      "Soybeans",
      "S H7",
      "agri",
-     2.9016
-    ],
-    [
-     "Sugar #11",
-     "SBH7",
-     "agri",
-     2.8832
+     2.9078
     ],
     [
      "Coffee \"c\"",
      "KCH7",
      "agri",
-     2.8623
+     2.8989
+    ],
+    [
+     "Sugar #11",
+     "SBH7",
+     "agri",
+     2.8305
     ],
     [
      "Cotton #2",
      "CTH7",
      "agri",
-     2.4262
+     2.4487
     ],
     [
      "Soybean meal",
      "SMH7",
      "agri",
-     2.1619
+     2.1945
     ],
     [
      "Special high grade zinc",
      "MZNH7",
      "ind_metals",
-     2.0346
+     2.0007
     ],
     [
      "High grade primary aluminum",
      "MALH7",
      "ind_metals",
-     1.9632
-    ],
-    [
-     "Soybean oil",
-     "BOH7",
-     "agri",
-     1.9394
+     1.9469
     ],
     [
      "Corn",
      "C H7",
      "agri",
-     1.9079
+     1.9135
     ],
     [
-     "Copper high grade",
-     "HGH7",
-     "ind_metals",
-     1.8737
+     "Soybean oil",
+     "BOH7",
+     "agri",
+     1.887
     ],
     [
      "Wheat",
      "KWH7",
      "agri",
-     1.8433
+     1.8539
+    ],
+    [
+     "Copper high grade",
+     "HGH7",
+     "ind_metals",
+     1.851
     ],
     [
      "Chicago wheat",
      "W H7",
      "agri",
-     1.8369
+     1.8353
     ],
     [
      "Natural gas",
