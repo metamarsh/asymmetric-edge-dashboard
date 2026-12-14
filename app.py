@@ -1188,6 +1188,52 @@ def _chain_onto(base: pd.Series, extra: pd.Series, ratio_link: bool) -> pd.Serie
     return pd.concat([base, tail]).sort_index()
 
 
+# ---------- Distributions Yahoo has not recorded yet (added December 14, 2026) ----------
+# Every price here is Yahoo's dividend-adjusted close, so a fund's return is right only once Yahoo
+# has recorded its distributions, and Yahoo sometimes lags by days. HGER paid $6.88792 a share
+# (ex-date and reinvest date December 14, 2026, payable December 17; Harbor's Distribution History
+# at https://www.harborcapital.com/etf/hger/), and Yahoo listed no dividend, so its closes showed
+# the payout as a -22.7% day ($30.84 to $23.85).
+# Until Yahoo catches up, every close before the ex-date is scaled the way Yahoo itself adjusts for
+# a cash distribution: by 1 - distribution / the close on the session before the ex-date. An entry
+# turns itself off once the ex-date drop is no longer in the prices (Yahoo has adjusted them), so
+# nothing is adjusted twice. Temporary: remove the entry once Yahoo shows the distribution.
+# Never touches the return series, which values the account from the Fidelity ledger.
+PENDING_DISTRIBUTIONS = {
+    # ticker: [(ex-date, cash per share), ...]
+    "HGER": [("2026-12-14", 6.88792)],
+}
+
+
+def _apply_pending_distributions(df: pd.DataFrame) -> pd.DataFrame:
+    """Adjust closes for the PENDING_DISTRIBUTIONS that Yahoo has not recorded yet."""
+    if df is None or df.empty:
+        return df
+    out = None
+    for t, entries in PENDING_DISTRIBUTIONS.items():
+        if t not in df.columns:
+            continue
+        for ex, amount in entries:
+            ex_ts = pd.Timestamp(ex)
+            cur = df if out is None else out
+            s = pd.to_numeric(cur[t], errors="coerce").dropna()
+            before, after = s[s.index < ex_ts], s[s.index >= ex_ts]
+            if before.empty or after.empty:
+                continue   # the window does not span the ex-date
+            prev_close = float(before.iloc[-1])
+            if prev_close <= amount:
+                continue
+            # Unadjusted prices fall across the ex-date by about the distribution's share of the
+            # price; adjusted prices show an ordinary day. Act only while the drop is there.
+            if float(after.iloc[0]) / prev_close - 1 > -0.5 * amount / prev_close:
+                continue
+            if out is None:
+                out = df.copy()
+            mask = out.index < ex_ts
+            out.loc[mask, t] = out.loc[mask, t] * (1 - amount / prev_close)
+    return df if out is None else out
+
+
 def _fetch_closes(tickers, start_date: str, end_date: str,
                   lead_days: int = 7, trail_days: int = 3) -> pd.DataFrame:
     """Adjusted closes for ``tickers`` over the requested window.
@@ -1256,7 +1302,7 @@ def _fetch_closes(tickers, start_date: str, end_date: str,
 
     df = pd.DataFrame(series).sort_index()
     df = df[(df.index >= lo) & (df.index <= hi)]
-    return df
+    return _apply_pending_distributions(df)
 
 
 @st.cache_data(ttl=3600)
@@ -3457,7 +3503,7 @@ def compute_live_position_drift(tickers_tuple, start_weights_tuple, today_str,
     if not close_map:
         return None, "no price data from Yahoo or the committed snapshot"
 
-    close = pd.DataFrame(close_map).sort_index()
+    close = _apply_pending_distributions(pd.DataFrame(close_map).sort_index())
 
     # Anchor = last trading day in the prior calendar month.
     prior_mask = (close.index.year == prior_year) & (close.index.month == prior_month)
@@ -3707,7 +3753,7 @@ def extend_reconstruction_via_yahoo(recon_last_date_str: str, target_date_str: s
     if not close_map:
         return empty, "no price data from Yahoo or the committed snapshot"
 
-    close = pd.DataFrame(close_map).sort_index()
+    close = _apply_pending_distributions(pd.DataFrame(close_map).sort_index())
 
     # Find which tickers actually have data for the anchor date
     on_or_before_idx = close.index[close.index <= recon_last_ts]
