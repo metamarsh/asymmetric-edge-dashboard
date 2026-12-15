@@ -13837,7 +13837,7 @@ def render_cmp_box():
 # Tyler's request of December 7, 2026: the Backtest Engine's "Ranking over time" chart on this dashboard too.
 # The two codebases share no code, so this is the dashboard's own copy, in the dashboard's colors and pill style.
 # Each of the strategy's ten funds is a line through its rank, 1 to 10, over time (a bump chart). Every line is
-# gray except one fund, picked at random when the chart loads, which is drawn thick in its Risk vs. Return color
+# faint except one fund, picked at random when the chart loads, which is drawn thick in its Risk vs. Return color
 # (ASSET_POINT_COLORS). Hovering over or tapping another line or its ticker hands the color to that fund, and it
 # stays chosen until another is picked. The hover box lists the ranks on that date and nothing else. Holdings
 # page, after Allocation Drift.
@@ -13856,6 +13856,15 @@ def render_cmp_box():
 # rebalance is decided on. The settings are named in the code only; public text never names them (Tyler,
 # November 5, 2026). Build and checks:
 # C:\Users\tyler\OneDrive\PROJECTS\Strategy Backtesting System\Chart Dashboard\Ranking Over Time 2026-12-07\
+# December 14, 2026 (Tyler): the unchosen lines are drawn faintly in their own colors instead of gray, chosen lines
+# unchanged. A click or tap on a line or ticker keeps that fund in color, and several can be kept at once (a second
+# click lets one go). With none kept, hover follows the pointer as before; with some kept, hover only previews a
+# fund until the pointer leaves it. A camera button at the top right downloads the chart as a 3x PNG with the kept
+# funds in color, named like the Plotly charts' downloads (chart_config).
+# Later on December 14, 2026 (Tyler): "Rebalances since Feb 2026" is replaced by two rebalance views with plain
+# windows, "Past year, monthly" (the last twelve rebalance closes) and "Year-to-date rebalances" (this calendar
+# year's); the starting month of the old view read as arbitrary. Each hides itself with fewer than two points, so
+# the year-to-date view is absent until February's rebalance close.
 ROT_SECTION_TITLE = "Ranking Over Time"
 ROT_FIXED = ["TLT", "GLDM", "BIL", "BTAL", "HGER", "IBIT"]
 ROT_EQUITY = ["QQQ", "IWM", "DXJ", "EMXC"]
@@ -13979,7 +13988,8 @@ def rot_data(prices, history_from=None):
     specs = [("d1", "Past year, daily", "days", cal[cal > year_ago]),
              ("w1", "Past year, weekly", "weeks", with_end(wk[wk > year_ago])),
              ("lw", f"Weekly {since}", "weeks", with_end(wk[wk >= start]) if start < year_ago else []),
-             ("lm", f"Rebalances {since}", "rebalances", months[months >= start])]
+             ("m1", "Past year, monthly", "rebalances", months[months > year_ago]),
+             ("ytd", "Year-to-date rebalances", "rebalances", months[months >= pd.Timestamp(end.year, 1, 1)])]
     out = {"n": ROT_HELD, "views": {}}
     seats = ROT_FIXED + ROT_EQUITY
     for key, label, unit, dates in specs:
@@ -14001,10 +14011,11 @@ ROT_HTML = r"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>
 :root{__ROOT__}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden}
-.bar{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:2px 0 8px}
+body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden}
+.bar{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:2px 0 8px;padding-right:44px}
 .stat{font-size:15px;color:var(--body);min-height:24px}
 .stat b{color:var(--c);font-weight:700}
+.stat .it{display:inline-block;margin-right:14px;white-space:nowrap}
 .stat i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:0}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{font:500 14px Inter,system-ui,sans-serif;min-height:34px;padding:4px 14px;border:1px solid var(--gl);border-radius:999px;background:var(--bg);color:var(--body);cursor:pointer}
@@ -14014,15 +14025,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 .fig{position:relative;height:var(--h);touch-action:pan-y}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 svg text{font-family:Inter,system-ui,sans-serif}
-.f .main{fill:none;stroke:var(--gl);stroke-width:1.5}
+.f .main{fill:none;stroke:var(--c);stroke-opacity:.24;stroke-width:1.5}
 .f .halo{fill:none;stroke:var(--bg);stroke-width:9;opacity:0}
 .f .dot{fill:var(--c);opacity:0}
-.f .end{fill:var(--gl)}
-.f.on .main{stroke:var(--c);stroke-width:3.4}
+.f .end{fill:var(--c);fill-opacity:.3}
+.f.on .main{stroke:var(--c);stroke-opacity:1;stroke-width:3.4}
 .f.on .halo,.f.on .dot{opacity:1}
-.f.on .end{fill:var(--c)}
-.lab{fill:var(--faint);font-size:12px;font-weight:500;cursor:pointer}
-.lab.on{fill:var(--c);font-weight:700;font-size:13px}
+.f.on .end{fill:var(--c);fill-opacity:1}
+.lab{fill:var(--c);fill-opacity:.55;font-size:12px;font-weight:500;cursor:pointer}
+.lab.on{fill:var(--c);fill-opacity:1;font-weight:700;font-size:13px}
 .dense .f .main{stroke-width:1}.dense .f.on .main{stroke-width:2.2}.dense .f .halo{stroke-width:5}
 .hit{fill:transparent;cursor:pointer}
 .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:8px 12px 8px 10px;font-size:13px;line-height:1.5;white-space:nowrap;box-shadow:0 6px 22px rgba(28,27,25,.10);display:none;min-width:118px;z-index:3}
@@ -14033,14 +14044,21 @@ svg text{font-family:Inter,system-ui,sans-serif}
 .tip .tr i{width:7px;height:7px;border-radius:50%;background:var(--c)}
 .tip .tr.on{color:var(--c);font-weight:700}.tip .tr.on .tk{color:var(--c)}
 .tip .x{color:var(--faint);font-size:12px;font-weight:500}
-@media (prefers-reduced-motion:no-preference){.f .main,.lab{transition:stroke .25s,stroke-width .25s,fill .25s}}
+.dl{position:absolute;top:0;right:0;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--axis);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:4}
+body:hover .dl,.dl:focus-visible{opacity:1}
+.dl:hover{color:var(--ind);background:var(--wash)}
+.dl:focus-visible{outline:2px solid var(--ind);outline-offset:1px}
+.dl svg{width:20px;height:20px}
+@media (hover:none){.dl{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.f .main,.lab{transition:stroke .25s,stroke-opacity .25s,stroke-width .25s,fill .25s,fill-opacity .25s}}
 </style></head><body>
+<button class="dl" id="dl" type="button" title="Download plot as a png" aria-label="Download plot as a png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h3.6l1.7-2.5h6.4l1.7 2.5h3.6v10.5H3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13.6" r="3.3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
 <div class="bar" id="bar"><div class="seg" id="seg" role="group" aria-label="Period"></div><div class="stat" id="st"></div></div>
 <div class="fig" id="fig" style="--h:420px"><svg id="s" role="img" aria-label="Rank of each fund over time, one fund drawn in color"></svg><div class="tip" id="tip"></div></div>
 <script>
 {
 const D=__DATA__;
-const S=D.seats,N=D.n,keys=['d1','w1','lw','lm'].filter(k=>D.views[k]);
+const S=D.seats,N=D.n,keys=['d1','w1','m1','ytd','lw'].filter(k=>D.views[k]);
 const s=document.getElementById('s'),tip=document.getElementById('tip'),st=document.getElementById('st'),seg=document.getElementById('seg'),bar=document.getElementById('bar'),fig=document.getElementById('fig');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const pd=x=>{const [y,m,d]=x.split('-').map(Number);return {y,m:m-1,d}};
@@ -14049,20 +14067,28 @@ const ord=n=>{const v=n%100;return n+((v>=11&&v<=13)?'th':(['th','st','nd','rd']
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let view=keys.includes('w1')?'w1':keys[0];
 const pickStart=()=>{const P=D.views[view].pts,last=P[P.length-1][1],ok=S.map((x,j)=>j).filter(j=>last[j]!=null);return ok[Math.floor(Math.random()*ok.length)]};
-let hl=pickStart(),pts=[];
+let hl=pickStart(),sel=[],pk=null,pts=[];
+const onSet=()=>sel.length?(pk!=null&&!sel.includes(pk)?sel.concat([pk]):sel):[hl];
+const focus=()=>pk!=null?pk:(sel.length?sel[sel.length-1]:hl);
+function keep(j){const i=sel.indexOf(j);if(i>=0){sel.splice(i,1);if(!sel.length)hl=j}else sel.push(j);pk=null;paint()}
+function peek(j){if(pk!==j){pk=j;paint()}}
 function fit(){const h=Math.max(260,Math.floor(window.innerHeight-bar.getBoundingClientRect().height-14));
  if(fig.style.getPropertyValue('--h')!==h+'px')fig.style.setProperty('--h',h+'px')}
-function stat(){const v=D.views[view],j=hl,last=pts[pts.length-1][1][j],valid=pts.filter(p=>p[1][j]!=null),top=valid.filter(p=>p[1][j]<=N).length;
- st.style.setProperty('--c',S[j].c);
- const nm=esc(S[j].t);
- st.innerHTML=last!=null?`<i></i><b>${nm}</b> ranks ${ord(last)} at the latest point, and ranked in the top ${N} on ${top} of ${valid.length} ${v.unit}.`
-  :`<i></i><b>${nm}</b> has no rank at the latest point; it ranked in the top ${N} on ${top} of ${valid.length} ${v.unit}.`;
+function stat(){const v=D.views[view],on=onSet(),
+ row=j=>{const last=pts[pts.length-1][1][j],valid=pts.filter(p=>p[1][j]!=null);return {last,top:valid.filter(p=>p[1][j]<=N).length,n:valid.length}};
+ if(on.length===1){const j=on[0],r=row(j),nm=esc(S[j].t);st.style.setProperty('--c',S[j].c);
+  st.innerHTML=r.last!=null?`<i></i><b>${nm}</b> ranks ${ord(r.last)} at the latest point, and ranked in the top ${N} on ${r.top} of ${r.n} ${v.unit}.`
+   :`<i></i><b>${nm}</b> has no rank at the latest point; it ranked in the top ${N} on ${r.top} of ${r.n} ${v.unit}.`}
+ else{const rk=j=>{const x=row(j).last;return x==null?99:x};
+  st.innerHTML=`Rank at the latest point, and ${v.unit} in the top ${N}: `+on.slice().sort((p,q)=>rk(p)-rk(q)).map(j=>{const r=row(j);
+   return `<span class="it" style="--c:${S[j].c}"><i></i><b>${esc(S[j].t)}</b> ${r.last!=null?ord(r.last):'no rank'}, ${r.top} of ${r.n}</span>`}).join('')}
  fit()}
-function apply(j){hl=j;
- s.querySelectorAll('.f').forEach(g=>g.classList.toggle('on',+g.dataset.j===j));
- s.querySelectorAll('.lab').forEach(g=>g.classList.toggle('on',+g.dataset.j===j));
- const g=s.querySelector('.f[data-j="'+j+'"]');if(g)g.parentNode.appendChild(g);
+function paint(){const on=onSet();
+ s.querySelectorAll('.f').forEach(g=>g.classList.toggle('on',on.includes(+g.dataset.j)));
+ s.querySelectorAll('.lab').forEach(g=>g.classList.toggle('on',on.includes(+g.dataset.j)));
+ on.forEach(j=>{const g=s.querySelector('.f[data-j="'+j+'"]');if(g)g.parentNode.appendChild(g)});
  stat()}
+function apply(j){hl=j;paint()}
 function bump(xy){let d='',prev=null;for(const q of xy){if(!q){prev=null;continue}
   if(!prev)d+='M'+q[0].toFixed(1)+','+q[1].toFixed(1);else{const xm=((prev[0]+q[0])/2).toFixed(1);d+='C'+xm+','+prev[1].toFixed(1)+' '+xm+','+q[1].toFixed(1)+' '+q[0].toFixed(1)+','+q[1].toFixed(1)}
   prev=q}return d}
@@ -14089,26 +14115,48 @@ function draw(){
  S.forEach((sv,j)=>{const last=pts[n-1][1][j];if(last!=null)h+=`<text class="lab" data-j="${j}" style="--c:${sv.c}" x="${x(n-1)+12}" y="${y(last)+4}">${esc(sv.t)}</text>`});
  h+=`<line class="guide" x1="0" x2="0" y1="${y(1)-rs/2}" y2="${y(K)+rs/2}" stroke="var(--faint)" stroke-dasharray="2 4" opacity="0"/><circle class="pt" r="6" fill="var(--bg)" stroke-width="3" opacity="0"/>`;
  h+=`<rect class="hit" x="${m.l-10}" y="${y(1)-rs/2}" width="${W-m.l-m.r+20}" height="${rs*K}"/>`;
- s.innerHTML=h;apply(hl);
+ s.innerHTML=h;paint();
  const hit=s.querySelector('.hit'),guide=s.querySelector('.guide'),pt=s.querySelector('.pt');
  const ease=f=>3*f*f-2*f*f*f;
- hit.addEventListener('pointermove',ev=>{const b=s.getBoundingClientRect(),px=ev.clientX-b.left,py=ev.clientY-b.top;
+ const near=ev=>{const b=s.getBoundingClientRect(),px=ev.clientX-b.left,py=ev.clientY-b.top;
   const fi=Math.max(0,Math.min(n-1,(px-m.l)/step)),i0=Math.floor(fi),i1=Math.min(n-1,i0+1),f=ease(fi-i0);
   let best=null,bd=1e9;S.forEach((sv,j)=>{const a=pts[i0][1][j],c=pts[i1][1][j];if(a==null||c==null)return;const dy=Math.abs(y(a+(c-a)*f)-py);if(dy<bd){bd=dy;best=j}});
-  if(best!=null&&bd<rs*.55&&best!==hl)apply(best);
-  const i=Math.round(fi),p=pts[i],k=p[1][hl];
+  return {fi,py,j:(best!=null&&bd<rs*.55)?best:null}};
+ hit.addEventListener('click',ev=>{const r=near(ev);if(r.j!=null)keep(r.j)});
+ hit.addEventListener('pointermove',ev=>{const r=near(ev),fi=r.fi,py=r.py;
+  if(sel.length){if(r.j!==pk)peek(r.j)}else if(r.j!=null&&r.j!==hl)apply(r.j);
+  const i=Math.round(fi),p=pts[i],fj=focus(),on=onSet(),k=p[1][fj];
   guide.setAttribute('x1',x(i));guide.setAttribute('x2',x(i));guide.setAttribute('opacity','1');
-  if(k!=null){pt.setAttribute('cx',x(i));pt.setAttribute('cy',y(k));pt.setAttribute('stroke',S[hl].c);pt.setAttribute('opacity','1')}else pt.setAttribute('opacity','0');
+  if(k!=null){pt.setAttribute('cx',x(i));pt.setAttribute('cy',y(k));pt.setAttribute('stroke',S[fj].c);pt.setAttribute('opacity','1')}else pt.setAttribute('opacity','0');
   const list=S.map((sv,j)=>({j,k:p[1][j]})).filter(e=>e.k!=null).sort((a,b)=>a.k-b.k);
-  tip.innerHTML=`<div class="td">${fmt(p[0])}</div>`+list.map(e=>`<div class="tr${e.j===hl?' on':''}${e.k===N&&list.length>N?' cut':''}" style="--c:${S[e.j].c}"><span class="tk">${e.k}</span><i></i>${esc(S[e.j].t)}${p[2].includes(e.j)?' <span class="x">not picked</span>':''}</div>`).join('');
+  tip.innerHTML=`<div class="td">${fmt(p[0])}</div>`+list.map(e=>`<div class="tr${on.includes(e.j)?' on':''}${e.k===N&&list.length>N?' cut':''}" style="--c:${S[e.j].c}"><span class="tk">${e.k}</span><i></i>${esc(S[e.j].t)}${p[2].includes(e.j)?' <span class="x">not picked</span>':''}</div>`).join('');
   tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;let lx=x(i)+16;if(lx+tw>W-4)lx=x(i)-tw-16;
   tip.style.left=Math.max(0,lx)+'px';tip.style.top=Math.max(0,Math.min(H-th,py-th/2))+'px'});
- hit.addEventListener('pointerleave',()=>{tip.style.display='none';guide.setAttribute('opacity','0');pt.setAttribute('opacity','0')});
- s.querySelectorAll('.lab').forEach(l=>{l.addEventListener('pointerenter',()=>apply(+l.dataset.j));l.addEventListener('click',()=>apply(+l.dataset.j))});
+ hit.addEventListener('pointerleave',()=>{if(pk!=null)peek(null);tip.style.display='none';guide.setAttribute('opacity','0');pt.setAttribute('opacity','0')});
+ s.querySelectorAll('.lab').forEach(l=>{l.addEventListener('pointerenter',()=>{if(sel.length)peek(+l.dataset.j);else apply(+l.dataset.j)});l.addEventListener('pointerleave',()=>{if(pk!=null)peek(null)});l.addEventListener('click',()=>keep(+l.dataset.j))});
 }
 seg.innerHTML=keys.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===view}">${esc(D.views[k].label)}</button>`).join('');
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.k;seg.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));
- if(pts.length&&D.views[view].pts[D.views[view].pts.length-1][1][hl]==null)hl=pickStart();draw()});
+ if(!sel.length&&pts.length&&D.views[view].pts[D.views[view].pts.length-1][1][hl]==null)hl=pickStart();draw()});
+const FN=D.png||'Ranking Over Time';let FONT=null;
+async function inter(){if(FONT!==null)return FONT;FONT='';
+ try{const css=await (await fetch('https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap')).text(),part=css.split('/* latin */')[1],m=part&&part.match(/url\((https:[^)]+)\)/);
+  if(m){const u=new Uint8Array(await (await fetch(m[1])).arrayBuffer());let bin='';for(let i=0;i<u.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+   FONT="@font-face{font-family:Inter;font-style:normal;font-weight:400 700;src:url(data:font/woff2;base64,"+btoa(bin)+") format('woff2')}"}}catch(e){}
+ return FONT}
+async function savePng(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const NS='http://www.w3.org/2000/svg',c=s.cloneNode(true);
+ c.querySelectorAll('.hit,.guide,.pt').forEach(e=>e.remove());
+ c.setAttribute('xmlns',NS);c.setAttribute('width',W);c.setAttribute('height',H);c.setAttribute('viewBox','0 0 '+W+' '+H);
+ const sty=document.createElementNS(NS,'style');sty.textContent=(await inter())+document.querySelector('style').textContent;
+ const bg=document.createElementNS(NS,'rect');bg.setAttribute('width',W);bg.setAttribute('height',H);bg.setAttribute('fill','#FFFFFF');
+ c.insertBefore(bg,c.firstChild);c.insertBefore(sty,c.firstChild);
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml;charset=utf-8'})),img=new Image();
+ img.onload=()=>{const k=3,cv=document.createElement('canvas');cv.width=W*k;cv.height=H*k;const g=cv.getContext('2d');g.fillStyle='#FFFFFF';g.fillRect(0,0,cv.width,cv.height);g.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+  cv.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=FN+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},'image/png')};
+ img.onerror=()=>URL.revokeObjectURL(url);img.src=url}
+document.getElementById('dl').addEventListener('click',savePng);
 fit();
 const ro=new ResizeObserver(draw);ro.observe(s);
 window.addEventListener('resize',fit);
@@ -14120,6 +14168,7 @@ def rot_html(data):
     """The chart's page: ROT_HTML with the dashboard's colors and the data filled in."""
     root = (f"--ink:{INK};--body:{BODY_TEXT};--axis:{AXIS_TEXT};--faint:#A8A49C;--gl:{CONTROL_BORDER};"
             f"--band:{PURPLE_TINT};--rule:{RULE_COLOR};--ind:{BRAND_PURPLE};--wash:{WASH};--bg:#FFFFFF")
+    data = dict(data, png=chart_config(ROT_SECTION_TITLE)["toImageButtonOptions"]["filename"])
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     return ROT_HTML.replace("__ROOT__", root).replace("__DATA__", blob)
 
@@ -14144,14 +14193,15 @@ def render_ranking_section(ctx):
         import streamlit.components.v1 as _rot_components
         _rot_components.html(html_doc, height=ROT_BOX_H, scrolling=False)
     _footnote(
-        "One fund is drawn in color, picked at random; hover over or tap another line or its ticker to follow "
-        f"that fund. The shaded rows are ranks 1 to {ROT_HELD}. Each month the strategy holds the "
+        "One fund is drawn in full color, picked at random; hover over another line or its ticker to follow "
+        "that fund. Click or tap lines or tickers to keep several funds in color at once, and click one again "
+        f"to let it go. The shaded rows are ranks 1 to {ROT_HELD}. Each month the strategy holds the "
         f"{({3: 'three', 4: 'four', 5: 'five'}).get(ROT_HELD, ROT_HELD)} "
         "highest-ranked funds it can pick: a stock fund it passed over can sit in the shaded rows, the hover "
         "box marks it &#8220;not picked&#8221;, and the next fund down takes its place. Ranks use the "
         "strategy&#8217;s current rules on each date&#8217;s closing prices. The account has followed these "
-        f"rules since the {ROT_RULES_FROM:%B %Y} rebalance, so the past year&#8217;s earliest weeks show how "
-        "they would have ranked the funds, not what was held then. The rebalance view uses the close each "
+        f"rules since the {ROT_RULES_FROM:%B %Y} rebalance, so earlier dates show how they would have "
+        "ranked the funds, not what was held then. The monthly and year-to-date views use the close each "
         "month&#8217;s rebalance is decided on. Prices are Yahoo Finance adjusted closes with dividends "
         f"reinvested, through {_long_date(data['end'])}."
         + (" Before IBIT began trading in January 2024, its rank uses bitcoin&#8217;s price less IBIT&#8217;s "
