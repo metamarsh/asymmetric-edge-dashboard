@@ -13865,6 +13865,9 @@ def render_cmp_box():
 # windows, "Past year, monthly" (the last twelve rebalance closes) and "Year-to-date rebalances" (this calendar
 # year's); the starting month of the old view read as arbitrary. Each hides itself with fewer than two points, so
 # the year-to-date view is absent until February's rebalance close.
+# Later still on December 14, 2026 (Tyler): the two rebalance views name each point for the month the rebalance
+# sets up (the close decided November 27 reads "Dec"; the hover box says "Dec 2026, decided Nov 27, 2026"), and
+# year to date counts the months this year that rebalances set up, so it starts with last December's close.
 ROT_SECTION_TITLE = "Ranking Over Time"
 ROT_FIXED = ["TLT", "GLDM", "BIL", "BTAL", "HGER", "IBIT"]
 ROT_EQUITY = ["QQQ", "IWM", "DXJ", "EMXC"]
@@ -13989,7 +13992,7 @@ def rot_data(prices, history_from=None):
              ("w1", "Past year, weekly", "weeks", with_end(wk[wk > year_ago])),
              ("lw", f"Weekly {since}", "weeks", with_end(wk[wk >= start]) if start < year_ago else []),
              ("m1", "Past year, monthly", "rebalances", months[months > year_ago]),
-             ("ytd", "Year-to-date rebalances", "rebalances", months[months >= pd.Timestamp(end.year, 1, 1)])]
+             ("ytd", "Year-to-date rebalances", "rebalances", months[months >= pd.Timestamp(end.year - 1, 12, 1)])]
     out = {"n": ROT_HELD, "views": {}}
     seats = ROT_FIXED + ROT_EQUITY
     for key, label, unit, dates in specs:
@@ -13998,6 +14001,8 @@ def rot_data(prices, history_from=None):
         seats, rows = rot_points(frame, dates)
         out["views"][key] = {"label": label, "unit": unit,
                              "pts": [[f"{r['d']:%Y-%m-%d}", r["rank"], r["dropped"]] for r in rows]}
+        if unit == "rebalances":
+            out["views"][key]["next"] = True   # name each point for the month the rebalance sets up
     if not out["views"]:
         return None
     spare = iter(ROT_SPARE * 4)
@@ -14063,6 +14068,8 @@ const s=document.getElementById('s'),tip=document.getElementById('tip'),st=docum
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const pd=x=>{const [y,m,d]=x.split('-').map(Number);return {y,m:m-1,d}};
 const fmt=x=>{const p=pd(x);return MON[p.m]+' '+p.d+', '+p.y};
+const nx=x=>{const p=pd(x);if(D.views[view].next){p.m+=1;if(p.m>11){p.m=0;p.y+=1}}return p};
+const tdate=x=>{if(!D.views[view].next)return fmt(x);const q=nx(x);return MON[q.m]+' '+q.y+' <span class="x">decided '+fmt(x)+'</span>'};
 const ord=n=>{const v=n%100;return n+((v>=11&&v<=13)?'th':(['th','st','nd','rd'][n%10]||'th'))};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let view=keys.includes('w1')?'w1':keys[0];
@@ -14100,7 +14107,7 @@ function draw(){
  for(let k=1;k<=K;k++)h+=`<text x="${m.l-20}" y="${y(k)+4}" text-anchor="end" font-size="13" fill="${k<=N?'var(--ink)':'var(--faint)'}" font-weight="${k<=N?600:400}">${k}</text>`;
  const span=(()=>{const a=pd(pts[0][0]),b=pd(pts[n-1][0]);return (b.y-a.y)*12+b.m-a.m})();
  const yearly=span>30,every=span>360?10:span>150?5:span>60?2:1;let lastX=-1e9,prevKey=null;
- pts.forEach((p,i)=>{const q=pd(p[0]),key=yearly?q.y:q.y*12+q.m;if(key===prevKey)return;prevKey=key;
+ pts.forEach((p,i)=>{const q=nx(p[0]),key=yearly?q.y:q.y*12+q.m;if(key===prevKey)return;prevKey=key;
   if(yearly&&q.y%every!==0)return;if(x(i)-lastX<(narrow?52:62))return;
   const lab=yearly?String(q.y):(q.m===0||lastX<0?MON[q.m]+" '"+String(q.y).slice(2):MON[q.m]);
   h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--axis)">${lab}</text>`;lastX=x(i)});
@@ -14129,7 +14136,7 @@ function draw(){
   guide.setAttribute('x1',x(i));guide.setAttribute('x2',x(i));guide.setAttribute('opacity','1');
   if(k!=null){pt.setAttribute('cx',x(i));pt.setAttribute('cy',y(k));pt.setAttribute('stroke',S[fj].c);pt.setAttribute('opacity','1')}else pt.setAttribute('opacity','0');
   const list=S.map((sv,j)=>({j,k:p[1][j]})).filter(e=>e.k!=null).sort((a,b)=>a.k-b.k);
-  tip.innerHTML=`<div class="td">${fmt(p[0])}</div>`+list.map(e=>`<div class="tr${on.includes(e.j)?' on':''}${e.k===N&&list.length>N?' cut':''}" style="--c:${S[e.j].c}"><span class="tk">${e.k}</span><i></i>${esc(S[e.j].t)}${p[2].includes(e.j)?' <span class="x">not picked</span>':''}</div>`).join('');
+  tip.innerHTML=`<div class="td">${tdate(p[0])}</div>`+list.map(e=>`<div class="tr${on.includes(e.j)?' on':''}${e.k===N&&list.length>N?' cut':''}" style="--c:${S[e.j].c}"><span class="tk">${e.k}</span><i></i>${esc(S[e.j].t)}${p[2].includes(e.j)?' <span class="x">not picked</span>':''}</div>`).join('');
   tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;let lx=x(i)+16;if(lx+tw>W-4)lx=x(i)-tw-16;
   tip.style.left=Math.max(0,lx)+'px';tip.style.top=Math.max(0,Math.min(H-th,py-th/2))+'px'});
  hit.addEventListener('pointerleave',()=>{if(pk!=null)peek(null);tip.style.display='none';guide.setAttribute('opacity','0');pt.setAttribute('opacity','0')});
@@ -14202,7 +14209,8 @@ def render_ranking_section(ctx):
         "strategy&#8217;s current rules on each date&#8217;s closing prices. The account has followed these "
         f"rules since the {ROT_RULES_FROM:%B %Y} rebalance, so earlier dates show how they would have "
         "ranked the funds, not what was held then. The monthly and year-to-date views use the close each "
-        "month&#8217;s rebalance is decided on. Prices are Yahoo Finance adjusted closes with dividends "
+        "month&#8217;s rebalance is decided on, and name each point for the month that rebalance sets up: "
+        "the rebalance decided in late November shows as December. Prices are Yahoo Finance adjusted closes with dividends "
         f"reinvested, through {_long_date(data['end'])}."
         + (" Before IBIT began trading in January 2024, its rank uses bitcoin&#8217;s price less IBIT&#8217;s "
            "fee." if ROT_HISTORY_FROM < pd.Timestamp("2024-10-01") else "")
