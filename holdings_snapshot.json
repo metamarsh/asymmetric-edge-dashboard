@@ -1,286 +1,286 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19 06:47",
+ "generated_at": "2026-12-21 14:47",
  "generated_by": "make_holdings_snapshot.py",
  "note": "Theme weights are percent of each fund and add to 100; each fund's cash, money market and derivatives sleeve is spread proportionally across its holdings. top lists the largest holdings as [display name, ticker, theme, percent of fund] on the same basis.",
  "funds": {
   "QQQ": {
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-20",
    "source": "Invesco QQQ holdings (dng-api.invesco.com); GICS sectors from the iShares Russell 1000 ETF holdings file plus fixed labels for the index's non-US members (the iShares Nasdaq 100 UCITS file was unavailable for this run)",
    "method": "live",
    "holdings_count": 100,
-   "cash_and_other_pct": 0.1454,
+   "cash_and_other_pct": 0.1433,
    "themes": {
-    "semis": 28.1551,
-    "other_tech": 26.7847,
-    "consumer": 18.425,
-    "internet": 15.0937,
-    "health": 4.9788,
-    "industrials": 3.6744,
-    "energy_mat": 1.4839,
-    "re_util": 1.188,
-    "financials": 0.2164
+    "semis": 27.698,
+    "other_tech": 27.1357,
+    "consumer": 18.5393,
+    "internet": 15.1364,
+    "health": 4.9361,
+    "industrials": 3.6782,
+    "energy_mat": 1.4765,
+    "re_util": 1.1822,
+    "financials": 0.2176
    },
    "top": [
     [
      "Apple",
      "AAPL",
      "other_tech",
-     8.0854
+     8.182
     ],
     [
      "NVIDIA",
      "NVDA",
      "semis",
-     5.6057
+     5.6591
     ],
     [
      "Microsoft",
      "MSFT",
      "other_tech",
-     5.4963
+     5.5729
     ],
     [
      "Alphabet",
      "GOOGL",
      "internet",
-     5.3325
+     5.3075
     ],
     [
      "Amazon",
      "AMZN",
      "consumer",
-     4.716
+     4.7334
     ],
     [
      "Micron",
      "MU",
      "semis",
-     4.518
+     4.1732
     ],
     [
      "AMD",
      "AMD",
      "semis",
-     3.8522
+     3.8364
     ],
     [
      "Meta",
      "META",
      "internet",
-     3.5297
+     3.5191
     ],
     [
      "Tesla",
      "TSLA",
      "consumer",
-     3.3292
+     3.4297
     ],
     [
      "Broadcom",
      "AVGO",
      "semis",
-     3.1194
+     3.0881
     ],
     [
      "SpaceX",
      "SPCX",
      "internet",
-     3.042
+     3.0273
     ],
     [
      "Walmart",
      "WMT",
      "consumer",
-     2.7235
+     2.7194
     ],
     [
      "Cisco",
      "CSCO",
      "other_tech",
-     2.2963
-    ],
-    [
-     "Costco",
-     "COST",
-     "consumer",
-     2.104
+     2.3655
     ],
     [
      "Palantir",
      "PLTR",
      "other_tech",
-     2.0852
+     2.1535
+    ],
+    [
+     "Costco",
+     "COST",
+     "consumer",
+     2.1155
     ],
     [
      "Palo Alto Networks",
      "PANW",
      "other_tech",
-     1.767
+     1.8205
     ],
     [
      "Intel",
      "INTC",
      "semis",
-     1.4324
+     1.4158
     ],
     [
      "Texas Instruments",
      "TXN",
      "semis",
-     1.236
-    ],
-    [
-     "Applied Materials",
-     "AMAT",
-     "semis",
-     1.2058
-    ],
-    [
-     "Amgen",
-     "AMGN",
-     "health",
-     1.1871
-    ],
-    [
-     "Netflix",
-     "NFLX",
-     "internet",
-     1.1717
-    ],
-    [
-     "Lam Research",
-     "LRCX",
-     "semis",
-     1.1643
+     1.255
     ],
     [
      "CrowdStrike",
      "CRWD",
      "other_tech",
-     1.1486
+     1.1971
+    ],
+    [
+     "Applied Materials",
+     "AMAT",
+     "semis",
+     1.1937
+    ],
+    [
+     "Amgen",
+     "AMGN",
+     "health",
+     1.1781
+    ],
+    [
+     "Netflix",
+     "NFLX",
+     "internet",
+     1.174
+    ],
+    [
+     "Lam Research",
+     "LRCX",
+     "semis",
+     1.1325
     ],
     [
      "Linde",
      "LIN",
      "energy_mat",
-     1.0557
+     1.0438
     ],
     [
      "Shopify",
      "SHOP",
      "other_tech",
-     0.937
+     0.9177
     ],
     [
      "KLA",
      "KLAC",
      "semis",
-     0.9197
+     0.9149
     ],
     [
      "Gilead",
      "GILD",
      "health",
-     0.8964
+     0.8942
     ],
     [
      "PepsiCo",
      "PEP",
      "consumer",
-     0.876
-    ],
-    [
-     "Qualcomm",
-     "QCOM",
-     "semis",
-     0.821
+     0.8809
     ],
     [
      "Analog Devices",
      "ADI",
      "semis",
-     0.8205
+     0.8177
+    ],
+    [
+     "Qualcomm",
+     "QCOM",
+     "semis",
+     0.8126
     ],
     [
      "T-Mobile US",
      "TMUS",
      "internet",
-     0.781
+     0.8108
     ],
     [
      "Marvell",
      "MRVL",
      "semis",
-     0.7209
-    ],
-    [
-     "Intuitive Surgical",
-     "ISRG",
-     "health",
-     0.6743
-    ],
-    [
-     "Seagate",
-     "STX",
-     "other_tech",
-     0.6652
+     0.704
     ],
     [
      "AppLovin",
      "APP",
      "internet",
-     0.6375
+     0.686
     ],
     [
-     "Western Digital",
-     "WDC",
-     "other_tech",
-     0.6375
-    ],
-    [
-     "Vertex",
-     "VRTX",
+     "Intuitive Surgical",
+     "ISRG",
      "health",
-     0.6231
+     0.6759
     ],
     [
      "Fortinet",
      "FTNT",
      "other_tech",
-     0.6127
+     0.6382
+    ],
+    [
+     "Seagate",
+     "STX",
+     "other_tech",
+     0.6372
     ],
     [
      "ASML",
      "ASML",
      "semis",
-     0.6107
+     0.618
+    ],
+    [
+     "Vertex",
+     "VRTX",
+     "health",
+     0.6097
+    ],
+    [
+     "Western Digital",
+     "WDC",
+     "other_tech",
+     0.6032
     ],
     [
      "ADP",
      "ADP",
      "industrials",
-     0.57
+     0.5696
     ]
    ],
-   "sector_file_as_of": "2026-12-17"
+   "sector_file_as_of": "2026-12-18"
   },
   "IWM": {
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "source": "iShares IWM holdings file (https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv)",
    "method": "live",
-   "holdings_count": 1968,
-   "cash_and_other_pct": 0.4763,
+   "holdings_count": 1966,
+   "cash_and_other_pct": 0.3739,
    "themes": {
-    "health": 22.4136,
-    "financials": 18.25,
-    "industrials": 13.5713,
-    "consumer": 11.5464,
-    "other_tech": 10.5674,
-    "energy_mat": 9.9716,
-    "re_util": 8.8373,
-    "internet": 2.6482,
-    "semis": 2.1941
+    "health": 22.0441,
+    "financials": 18.2059,
+    "industrials": 13.688,
+    "consumer": 11.5622,
+    "other_tech": 10.8172,
+    "energy_mat": 10.1073,
+    "re_util": 8.7343,
+    "internet": 2.6571,
+    "semis": 2.1839
    },
    "top": [
     [
@@ -293,495 +293,495 @@
      "TG Therapeutics",
      "TGTX",
      "health",
-     0.3448
-    ],
-    [
-     "Protagonist Therapeutics",
-     "PTGX",
-     "health",
-     0.3386
-    ],
-    [
-     "Krystal Biotech",
-     "KRYS",
-     "health",
-     0.3362
+     0.3392
     ],
     [
      "Caretrust Reit",
      "CTRE",
      "re_util",
-     0.332
-    ],
-    [
-     "Praxis Precision Medicines",
-     "PRAX",
-     "health",
-     0.329
-    ],
-    [
-     "Ryman Hospitality Properties Reit",
-     "RHP",
-     "re_util",
-     0.3258
-    ],
-    [
-     "Spyre Therapeutics",
-     "SYRE",
-     "health",
-     0.3205
+     0.3303
     ],
     [
      "Transocean",
      "RIG",
      "energy_mat",
-     0.3137
+     0.3244
+    ],
+    [
+     "Protagonist Therapeutics",
+     "PTGX",
+     "health",
+     0.3242
+    ],
+    [
+     "Krystal Biotech",
+     "KRYS",
+     "health",
+     0.3234
     ],
     [
      "Brinker International",
      "EAT",
      "consumer",
-     0.3134
+     0.3198
     ],
     [
      "Zeta Global",
      "ZETA",
      "other_tech",
-     0.3088
+     0.3172
     ],
     [
      "10X Genomics",
      "TXG",
      "health",
-     0.3054
+     0.3081
     ],
     [
-     "Healthequity",
-     "HQY",
+     "Spyre Therapeutics",
+     "SYRE",
      "health",
-     0.2934
+     0.3058
     ],
     [
      "Qualys",
      "QLYS",
      "other_tech",
-     0.2882
+     0.3044
     ],
     [
-     "Abercrombie And Fitch",
-     "ANF",
-     "consumer",
-     0.2794
-    ],
-    [
-     "Compass",
-     "COMP",
+     "Ryman Hospitality Properties Reit",
+     "RHP",
      "re_util",
-     0.2751
+     0.3031
     ],
     [
-     "Silicon Laboratories",
-     "SLAB",
-     "semis",
-     0.2742
+     "Healthequity",
+     "HQY",
+     "health",
+     0.295
+    ],
+    [
+     "Praxis Precision Medicines",
+     "PRAX",
+     "health",
+     0.2835
     ],
     [
      "Hinge Health",
      "HNGE",
      "health",
-     0.2724
+     0.2771
     ],
     [
-     "Rhythm Pharmaceuticals",
-     "RYTM",
-     "health",
-     0.2671
+     "Compass",
+     "COMP",
+     "re_util",
+     0.2728
     ],
     [
-     "Federal Signal",
-     "FSS",
-     "industrials",
-     0.2658
+     "Abercrombie And Fitch",
+     "ANF",
+     "consumer",
+     0.2721
+    ],
+    [
+     "Silicon Laboratories",
+     "SLAB",
+     "semis",
+     0.2717
     ],
     [
      "Commvault Systems",
      "CVLT",
      "other_tech",
-     0.2599
+     0.2677
     ],
     [
-     "Vaxcyte",
-     "PCVX",
-     "health",
-     0.2556
-    ],
-    [
-     "Cytokinetics",
-     "CYTK",
-     "health",
-     0.2549
-    ],
-    [
-     "Old National Bancorp",
-     "ONB",
-     "financials",
-     0.2534
-    ],
-    [
-     "Firstcash",
-     "FCFS",
-     "financials",
-     0.2532
-    ],
-    [
-     "Interdigital",
-     "IDCC",
-     "other_tech",
-     0.2494
-    ],
-    [
-     "Terreno Realty Reit",
-     "TRNO",
-     "re_util",
-     0.2483
-    ],
-    [
-     "Hut",
-     "HUT",
-     "other_tech",
-     0.2478
-    ],
-    [
-     "SM Energy",
-     "SM",
-     "energy_mat",
-     0.2464
-    ],
-    [
-     "Jackson Financial",
-     "JXN",
-     "financials",
-     0.2451
-    ],
-    [
-     "Macerich Reit",
-     "MAC",
-     "re_util",
-     0.2445
-    ],
-    [
-     "JBT Marel",
-     "JBTM",
+     "Federal Signal",
+     "FSS",
      "industrials",
-     0.2436
+     0.2645
     ],
     [
-     "Lantheus",
-     "LNTH",
+     "Rhythm Pharmaceuticals",
+     "RYTM",
      "health",
-     0.2401
-    ],
-    [
-     "Zurn Elkay Water Solutions",
-     "ZWS",
-     "industrials",
-     0.24
-    ],
-    [
-     "Fluor",
-     "FLR",
-     "industrials",
-     0.2387
+     0.2643
     ],
     [
      "Oruka Therapeutics",
      "ORKA",
      "health",
-     0.2345
+     0.2637
     ],
     [
-     "TXNM Energy",
-     "TXNM",
+     "Hut",
+     "HUT",
+     "other_tech",
+     0.2616
+    ],
+    [
+     "Firstcash",
+     "FCFS",
+     "financials",
+     0.2564
+    ],
+    [
+     "Old National Bancorp",
+     "ONB",
+     "financials",
+     0.2561
+    ],
+    [
+     "SM Energy",
+     "SM",
+     "energy_mat",
+     0.2516
+    ],
+    [
+     "Interdigital",
+     "IDCC",
+     "other_tech",
+     0.2503
+    ],
+    [
+     "Cytokinetics",
+     "CYTK",
+     "health",
+     0.2491
+    ],
+    [
+     "Terreno Realty Reit",
+     "TRNO",
      "re_util",
-     0.2339
+     0.2478
+    ],
+    [
+     "Fluor",
+     "FLR",
+     "industrials",
+     0.2474
+    ],
+    [
+     "Macerich Reit",
+     "MAC",
+     "re_util",
+     0.2457
+    ],
+    [
+     "Jackson Financial",
+     "JXN",
+     "financials",
+     0.2455
+    ],
+    [
+     "Vaxcyte",
+     "PCVX",
+     "health",
+     0.245
+    ],
+    [
+     "JBT Marel",
+     "JBTM",
+     "industrials",
+     0.2425
+    ],
+    [
+     "Zurn Elkay Water Solutions",
+     "ZWS",
+     "industrials",
+     0.2397
+    ],
+    [
+     "Lantheus",
+     "LNTH",
+     "health",
+     0.2378
+    ],
+    [
+     "Riot Platforms",
+     "RIOT",
+     "other_tech",
+     0.2357
     ],
     [
      "Terex",
      "TEX",
      "industrials",
-     0.2329
-    ],
-    [
-     "Oscar Health",
-     "OSCR",
-     "financials",
-     0.2292
+     0.2343
     ],
     [
      "Xometry",
      "XMTR",
      "industrials",
-     0.2284
+     0.2337
+    ],
+    [
+     "TXNM Energy",
+     "TXNM",
+     "re_util",
+     0.2315
     ]
    ]
   },
   "EMXC": {
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "source": "iShares EMXC holdings file (https://www.ishares.com/us/products/288504/ishares-msci-emerging-markets-ex-china-etf/latest-holdings.csv)",
    "method": "live",
    "holdings_count": 585,
-   "cash_and_other_pct": 0.3011,
+   "cash_and_other_pct": 0.2862,
    "themes": {
-    "semis": 37.9206,
-    "financials": 21.3495,
-    "energy_mat": 9.5417,
-    "other_tech": 8.0804,
-    "consumer": 7.346,
-    "industrials": 6.6671,
-    "internet": 3.592,
-    "re_util": 3.0743,
-    "health": 2.4284
+    "semis": 38.0516,
+    "financials": 21.317,
+    "energy_mat": 9.5087,
+    "other_tech": 8.0436,
+    "consumer": 7.3451,
+    "industrials": 6.6666,
+    "internet": 3.5787,
+    "re_util": 3.0567,
+    "health": 2.4319
    },
    "top": [
     [
      "TSMC",
      "2330",
      "semis",
-     18.7355
+     18.9707
     ],
     [
      "Samsung Electronics",
      "005930",
      "semis",
-     8.605
+     8.5619
     ],
     [
      "SK hynix",
      "000660",
      "semis",
-     6.212
+     6.2132
     ],
     [
      "MediaTek",
      "2454",
      "semis",
-     1.8968
+     1.8994
     ],
     [
      "HDFC Bank",
      "HDFCBANK",
      "financials",
-     1.3069
+     1.298
     ],
     [
      "ICICI Bank",
      "ICICIBANK",
      "financials",
-     1.1511
+     1.1286
     ],
     [
      "Hon Hai",
      "2317",
      "other_tech",
-     0.9655
+     0.9904
     ],
     [
      "Reliance Industries",
      "RELIANCE",
      "energy_mat",
-     0.9363
-    ],
-    [
-     "Bharti Airtel",
-     "BHARTIARTL",
-     "internet",
-     0.7495
+     0.9326
     ],
     [
      "Delta Electronics",
      "2308",
      "other_tech",
-     0.735
+     0.7426
+    ],
+    [
+     "Bharti Airtel",
+     "BHARTIARTL",
+     "internet",
+     0.7323
     ],
     [
      "ASE Technology",
      "3711",
      "semis",
-     0.6499
+     0.6375
     ],
     [
      "SK Square",
      "402340",
      "industrials",
-     0.5981
-    ],
-    [
-     "Al Rajhi Bank",
-     "1120",
-     "financials",
-     0.5536
+     0.5895
     ],
     [
      "Nu",
      "NU",
      "financials",
-     0.5513
+     0.5535
+    ],
+    [
+     "Al Rajhi Bank",
+     "1120",
+     "financials",
+     0.5507
     ],
     [
      "Saudi Arabian Oil",
      "2222",
      "energy_mat",
-     0.5038
+     0.5011
     ],
     [
      "Samsung Electro-Mechanics",
      "009150",
      "other_tech",
-     0.4906
+     0.4908
     ],
     [
      "Itau Unibanco",
      "ITUB4",
      "financials",
-     0.484
+     0.4854
     ],
     [
      "Anglogold Ashanti",
      "ANG",
      "energy_mat",
-     0.458
+     0.4464
     ],
     [
      "Infosys",
      "INFY",
      "other_tech",
-     0.4362
-    ],
-    [
-     "Axis Bank",
-     "AXISBANK",
-     "financials",
-     0.4293
+     0.4352
     ],
     [
      "Cia Vale Do Rio Doce SH",
      "VALE3",
      "energy_mat",
-     0.4253
+     0.4249
     ],
     [
-     "Elite Material",
-     "2383",
-     "other_tech",
-     0.4171
+     "Axis Bank",
+     "AXISBANK",
+     "financials",
+     0.4197
     ],
     [
      "KB Financial",
      "105560",
      "financials",
-     0.4148
-    ],
-    [
-     "Mahindra And Mahindra",
-     "M&M",
-     "consumer",
-     0.3977
+     0.4151
     ],
     [
      "Petroleo Brasileiro",
      "PETR4",
      "energy_mat",
-     0.3918
+     0.3979
+    ],
+    [
+     "Mahindra And Mahindra",
+     "M&M",
+     "consumer",
+     0.392
+    ],
+    [
+     "Elite Material",
+     "2383",
+     "other_tech",
+     0.3916
     ],
     [
      "Gold Fields",
      "GFI",
      "energy_mat",
-     0.3899
-    ],
-    [
-     "Fubon Financial",
-     "2881",
-     "financials",
-     0.3852
+     0.3825
     ],
     [
      "Larsen And Toubro",
      "LT",
      "industrials",
-     0.3798
+     0.3807
     ],
     [
-     "Nan Ya Plastics",
-     "1303",
-     "energy_mat",
-     0.3738
+     "Fubon Financial",
+     "2881",
+     "financials",
+     0.3777
     ],
     [
      "Kotak Mahindra Bank",
      "KOTAKBANK",
      "financials",
-     0.3721
+     0.3714
     ],
     [
      "Petroleo Brasileiro Sa Petrobras",
      "PETR3",
      "energy_mat",
-     0.3564
+     0.3625
     ],
     [
      "UMC",
      "2303",
      "semis",
-     0.3546
+     0.3527
     ],
     [
      "Bajaj Finance",
      "BAJFINANCE",
      "financials",
-     0.3496
+     0.3527
     ],
     [
-     "Kuwait Finance House",
-     "KFH",
-     "financials",
-     0.3385
+     "Nan Ya Plastics",
+     "1303",
+     "energy_mat",
+     0.3403
     ],
     [
      "Accton Technology",
      "2345",
      "other_tech",
-     0.3378
+     0.3383
+    ],
+    [
+     "Kuwait Finance House",
+     "KFH",
+     "financials",
+     0.3367
+    ],
+    [
+     "Grupo Mexico B",
+     "GMEXICOB",
+     "energy_mat",
+     0.3362
     ],
     [
      "The Saudi National Bank",
      "1180",
      "financials",
-     0.3372
-    ],
-    [
-     "CTBC Financial",
-     "2891",
-     "financials",
-     0.3326
+     0.3354
     ],
     [
      "Naspers Limited Class N",
      "NPN",
      "consumer",
-     0.3324
-    ],
-    [
-     "Unimicron Technology",
-     "3037",
-     "other_tech",
-     0.3321
+     0.3323
     ],
     [
      "Cathay Financial",
      "2882",
      "financials",
-     0.329
+     0.3266
+    ],
+    [
+     "Hyundai Motor",
+     "005380",
+     "consumer",
+     0.3226
     ]
    ]
   },
