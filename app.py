@@ -1202,6 +1202,8 @@ def _chain_onto(base: pd.Series, extra: pd.Series, ratio_link: bool) -> pd.Serie
 PENDING_DISTRIBUTIONS = {
     # ticker: [(ex-date, cash per share), ...]
     "HGER": [("2026-12-14", 6.88792)],
+    # BTAL: ex-date December 30, 2026, payable January 4, 2027. Yahoo listed no dividend that evening.
+    "BTAL": [("2026-12-30", 0.713917)],
 }
 
 
